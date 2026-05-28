@@ -47,6 +47,5 @@ python run_pipeline.py
 - `results/baseline_top1_proxy_by_budget.png`
 
 ## Notes
-- This is a research prototype, not a production evaluation service.
 - Data is simulated and intended for experimentation.
 - Current implementation is intentionally baseline-only by design.
