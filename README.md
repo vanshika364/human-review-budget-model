@@ -1,39 +1,12 @@
-# How Much Human Review Is Enough?
+# How Much Human Review Is Enough? (Baseline Only)
 
-Predicting Human Review Budgets for Reliable LLM Evaluation Decisions
+Minimal research prototype for estimating human review budget in LLM evaluation.
 
-## Overview
-This repository is a baseline-only research prototype that estimates how much human review is needed when evaluating a single LLM system.
-
-It simulates model outputs, combines human and automated scoring at different review budgets, and reports how reliably partial review tracks full human review decisions.
-
-## Scope
-- One candidate system: `baseline_model`
-- Synthetic evaluation dataset with 150 examples
-- Budget simulation at 5%, 10%, 20%, 30%, and 50% review
-- Early-signal heuristic for recommending an initial review budget
-
-## Why This Prototype
-Evaluation teams often face two constraints:
-- Full human review is expensive
-- Fully automated review can be noisy
-
-This baseline framework gives a practical starting point for planning review coverage before scaling to multi-model ranking.
-
-## Method
-1. Generate synthetic examples with:
-   - `auto_score`
-   - `judge_confidence`
-   - `judge_disagreement`
-   - `difficulty_score`
-   - `risk_score`
-   - `human_score`
-2. Simulate selective human review at each budget.
-3. Blend scores:
-   - reviewed rows use `human_score`
-   - unreviewed rows use `auto_score`
-4. Compare blended decisions to full-human decisions using an agreement proxy.
-5. Compute early signals and recommend a starting review budget.
+## What This Does
+- Simulates evaluation data for one system: `baseline_model`
+- Mixes `human_score` and `auto_score` at different review budgets
+- Reports agreement vs full-human decisions
+- Recommends an initial review budget from early signals
 
 ## Run
 ```bash
@@ -41,11 +14,24 @@ pip install -r requirements.txt
 python run_pipeline.py
 ```
 
+## Results (Simulated)
+From the current run (`n=150` examples):
+
+| Review Budget | Agreement |
+| --- | --- |
+| 0.05 | 0.747 |
+| 0.10 | 0.760 |
+| 0.20 | 0.785 |
+| 0.30 | 0.807 |
+| 0.50 | 0.867 |
+
+Recommended initial review budget: **0.30**
+
 ## Outputs
 - `data/simulated_llm_eval_outputs.csv`
 - `results/baseline_budget_results.csv`
 - `results/baseline_top1_proxy_by_budget.png`
+- `results/summary.txt`
 
-## Notes
-- Data is simulated and intended for experimentation.
-- Current implementation is intentionally baseline-only by design.
+## Note
+These are simulated results for methodology demonstration only, not real benchmark outcomes.
