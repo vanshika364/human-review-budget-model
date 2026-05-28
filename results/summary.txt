@@ -1,0 +1,23 @@
+Baseline Human Review Budget Estimation Summary
+====================================================
+
+Total examples: 150
+Strategy: random_review_baseline_only
+
+Budget Simulation Results:
+                   strategy  budget  mean_top1_proxy_agreement  mean_blended_score  reviewed_rows  total_rows  estimated_cost_savings
+random_review_baseline_only    0.05                   0.746933            0.605683              8         150                    0.95
+random_review_baseline_only    0.10                   0.759667            0.604681             15         150                    0.90
+random_review_baseline_only    0.20                   0.785333            0.601184             30         150                    0.80
+random_review_baseline_only    0.30                   0.806667            0.597177             45         150                    0.70
+random_review_baseline_only    0.50                   0.867133            0.591728             75         150                    0.50
+
+Early Evaluation Signals:
+- mean_auto_score: 0.608
+- mean_judge_confidence: 0.489
+- mean_judge_disagreement: 0.467
+- mean_difficulty: 0.520
+- mean_risk: 0.523
+- auto_score_variance: 0.026
+
+Recommended initial human review budget: 0.30

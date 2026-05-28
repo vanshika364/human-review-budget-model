@@ -1,4 +1,4 @@
-# How Much Human Review Is Enough? (Baseline Only)
+# How Much Human Review Is Enough?
 
 Predicting Human Review Budgets for Reliable LLM Evaluation Decisions
 

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from src.budget_predictor import (
     compute_early_evaluation_signals,
     heuristic_budget_recommendation,
@@ -19,6 +21,25 @@ from src.plotting import plot_baseline_agreement
 from src.utils import ensure_dirs
 
 
+def _build_summary_text(sim, signals: dict, recommended_budget: float) -> str:
+    lines = []
+    lines.append("Baseline Human Review Budget Estimation Summary")
+    lines.append("=" * 52)
+    lines.append("")
+    lines.append(f"Total examples: {sim['total_rows'].iloc[0]}")
+    lines.append("Strategy: random_review_baseline_only")
+    lines.append("")
+    lines.append("Budget Simulation Results:")
+    lines.append(sim.to_string(index=False))
+    lines.append("")
+    lines.append("Early Evaluation Signals:")
+    for k, v in signals.items():
+        lines.append(f"- {k}: {v:.3f}")
+    lines.append("")
+    lines.append(f"Recommended initial human review budget: {recommended_budget:.2f}")
+    return "\n".join(lines)
+
+
 def main() -> None:
     ensure_dirs(DATA_DIR, RESULTS_DIR)
 
@@ -36,6 +57,10 @@ def main() -> None:
 
     signals = compute_early_evaluation_signals(df)
     recommended_budget = heuristic_budget_recommendation(signals)
+
+    summary_text = _build_summary_text(sim, signals, recommended_budget)
+    summary_path = RESULTS_DIR / "summary.txt"
+    Path(summary_path).write_text(summary_text, encoding="utf-8")
 
     print(f"Generated dataset rows: {len(df)}")
     print("\nBaseline budget simulation summary:")
