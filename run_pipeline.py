@@ -1,3 +1,7 @@
+from src.budget_predictor import (
+    compute_early_evaluation_signals,
+    heuristic_budget_recommendation,
+)
 from src.config import (
     DATA_DIR,
     DATA_PATH,
@@ -12,11 +16,11 @@ from src.config import (
 from src.generate_data import generate_baseline_dataset
 from src.budget_simulation import run_baseline_budget_grid
 from src.plotting import plot_baseline_agreement
+from src.utils import ensure_dirs
 
 
 def main() -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    ensure_dirs(DATA_DIR, RESULTS_DIR)
 
     df = generate_baseline_dataset(
         n_examples=N_EXAMPLES,
@@ -30,9 +34,18 @@ def main() -> None:
 
     plot_baseline_agreement(sim, PLOT_PATH)
 
+    signals = compute_early_evaluation_signals(df)
+    recommended_budget = heuristic_budget_recommendation(signals)
+
     print(f"Generated dataset rows: {len(df)}")
     print("\nBaseline budget simulation summary:")
     print(sim.to_string(index=False))
+
+    print("\nEarly evaluation signals:")
+    for k, v in signals.items():
+        print(f"{k}: {v:.3f}")
+
+    print(f"\nRecommended initial human review budget: {recommended_budget:.2f}")
     print("\nSaved outputs to data/ and results/")
 
 
