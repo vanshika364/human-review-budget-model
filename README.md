@@ -1,4 +1,4 @@
-# How Much Human Review Is Enough? (Baseline Only)
+# How Much Human Review Is Enough?
 
 Minimal research prototype for estimating human review budget in LLM evaluation.
 
